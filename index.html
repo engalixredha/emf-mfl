@@ -412,4 +412,12 @@ body[data-s="8"] #apps .cd h3{font-size:clamp(20px,2.2vw,32px)}
 body[data-s="10"] #apps .wf .cd:last-child{grid-column:1/-1}
 }
 </style>
+<script>
+/* First click on the title page enters full screen; the next one opens slide 1 */
+(function(){let asked=false;
+addEventListener('click',e=>{if(started||asked)return;asked=true;e.stopPropagation();
+ const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
+ if(f&&!document.fullscreenElement){const r=f.call(d);r&&r.catch(()=>{})}},true);
+})();
+</script>
 </body></html>
